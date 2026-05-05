@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 42 60% 94%;
+    --foreground: 30 30% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 30 30% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 30 30% 8%;
+
+    --primary: 24 38% 17%;
+    --primary-foreground: 42 60% 94%;
+
+    --secondary: 42 30% 86%;
+    --secondary-foreground: 24 38% 17%;
+
+    --muted: 38 25% 88%;
+    --muted-foreground: 30 10% 45%;
+
+    --accent: 20 78% 49%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 4 63% 46%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 38 25% 85%;
+    --input: 38 25% 85%;
+    --ring: 42 87% 47%;
+
+    --radius: 0.5rem;
+
+    --earth: 24 38% 17%;
+    --clay: 21 55% 30%;
+    --amber: 42 87% 41%;
+    --gold: 42 75% 56%;
+    --sage: 140 26% 39%;
+    --sky: 200 52% 37%;
+    --cream: 42 60% 94%;
+    --paper: 40 40% 90%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Fraunces', serif;
+  }
+}
+
+@layer components {
+  .vs-card {
+    @apply bg-card rounded-xl border border-border transition-all duration-200;
+  }
+  .vs-card:hover {
+    @apply shadow-lg -translate-y-0.5;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(18px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  .animate-fade-up {
+    animation: fadeUp 0.32s ease both;
+  }
+  .animate-slide-in {
+    animation: slideIn 0.28s ease both;
+  }
+  .typing-dot {
+    @apply inline-block w-2 h-2 rounded-full;
+    background: hsl(var(--accent));
+    animation: pulse-dot 1.2s ease-in-out infinite;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
